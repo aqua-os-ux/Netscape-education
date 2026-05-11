@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education TV</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Product Sans',sans-serif;
+}
+
+body{
+    background:#0b0b0d;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* TOP */
+.top-banner{
+    width:100%;
+    height:260px;
+    background:url('https://i.postimg.cc/wvnxzgrK/IMG-3459.jpg');
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+.top-banner::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(11,11,13,1));
+}
+
+.top-ui{
+    position:absolute;
+    top:25px;
+    left:25px;
+    z-index:2;
+}
+
+.time{
+    font-size:48px;
+    font-weight:700;
+}
+
+.welcome-text{
+    margin-top:6px;
+    font-size:14px;
+    opacity:0.85;
+}
+
+/* BUTTON + DROPDOWN */
+.switch-btn{
+    margin-top:14px;
+    background:#1a1b1f;
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.dropdown{
+    position:relative;
+    display:inline-block;
+}
+
+.dropdown-menu{
+    position:absolute;
+    top:48px;
+    left:0;
+    background:#1a1b1f;
+    border-radius:12px;
+    overflow:hidden;
+    width:300px;
+
+    max-height:0;
+    opacity:0;
+    transform:translateY(-10px);
+    transition:all 0.35s ease;
+    pointer-events:none;
+}
+
+.dropdown.open .dropdown-menu{
+    max-height:500px;
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+}
+
+.dropdown-menu a{
+    display:block;
+    padding:12px 14px;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.dropdown-menu a:hover{
+    background:#2a2c33;
+}
+
+/* SECTIONS */
+.section{
+    padding:30px;
+}
+
+.section-title{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:15px;
+    opacity:0.9;
+}
+
+/* GRID */
+.apps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:20px;
+}
+
+/* APP */
+.app{
+    text-decoration:none;
+    color:white;
+    text-align:center;
+}
+
+.icon{
+    width:110px;
+    height:110px;
+    border-radius:22px;
+    background:#1a1b1f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 10px;
+    overflow:hidden;
+}
+
+.icon img{
+    width:70%;
+    height:70%;
+    object-fit:contain;
+}
+
+.name{
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* FOOTER WARNING */
+.footer-warning{
+    padding:20px 30px;
+    font-size:13px;
+    opacity:0.6;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-banner">
+
+    <div class="top-ui">
+
+        <div class="time" id="clock">--:--:--</div>
+
+        <div class="welcome-text">
+            Its great to see you again, what brings you here today?
+        </div>
+
+        <div class="dropdown" id="dropdown">
+
+            <button class="switch-btn" onclick="toggleMenu()">
+                Original non educational version
+            </button>
+
+            <div class="dropdown-menu">
+
+                <a href="https://aqua-os-ux.github.io/Cinnamon/">Cinnamon (Desktop)</a>
+                <a href="https://aqua-os-ux.github.io/Browser/">Netscape (Desktop + Mobile)</a>
+                <a href="https://aqua-os-ux.github.io/Prodject-blue/">Project Blue (Desktop + Mobile Minimalism)</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- GOOGLE EDUCATION -->
+<div class="section">
+<div class="section-title">Google Educational Apps</div>
+
+<div class="apps">
+
+<a class="app" href="https://classroom.google.com">
+<div class="icon"><img src="https://i.postimg.cc/QCnQh9r2/IMG-3462.png"></div>
+<div class="name">Classroom</div>
+</a>
+
+<a class="app" href="https://docs.google.com">
+<div class="icon"><img src="https://i.postimg.cc/hj3NyQbF/IMG-3427.png"></div>
+<div class="name">Docs</div>
+</a>
+
+<a class="app" href="https://mail.google.com">
+<div class="icon"><img src="https://i.postimg.cc/c4L3WgSz/IMG-3440.png"></div>
+<div class="name">Gmail</div>
+</a>
+
+<a class="app" href="https://youtube.com">
+<div class="icon"><img src="https://i.postimg.cc/FzqLwMyv/IMG-3463.png"></div>
+<div class="name">YouTube</div>
+</a>
+
+<a class="app" href="https://slides.google.com">
+<div class="icon"><img src="https://i.postimg.cc/BvZqRDDw/IMG-3428.png"></div>
+<div class="name">Slides</div>
+</a>
+
+<a class="app" href="https://drive.google.com">
+<div class="icon"><img src="https://i.postimg.cc/MK3wJWfW/IMG-3429.png"></div>
+<div class="name">Drive</div>
+</a>
+
+</div>
+</div>
+
+<!-- OTHER -->
+<div class="section">
+<div class="section-title">Other Apps</div>
+
+<div class="apps">
+
+<a class="app" href="https://www.canva.com">
+<div class="icon"><img src="https://i.postimg.cc/3RqNwgdd/IMG-3464.png"></div>
+<div class="name">Canva</div>
+</a>
+
+</div>
+</div>
+
+<!-- MICROSOFT -->
+<div class="section">
+<div class="section-title">Microsoft Apps</div>
+
+<div class="apps">
+
+<a class="app" href="https://outlook.office.com">
+<div class="icon"><img src="https://i.postimg.cc/zD9wth0n/IMG-3465.png"></div>
+<div class="name">Outlook</div>
+</a>
+
+<a class="app" href="https://teams.microsoft.com">
+<div class="icon"><img src="https://i.postimg.cc/g0k3XHkf/IMG-3466.png"></div>
+<div class="name">Teams</div>
+</a>
+
+<a class="app" href="https://www.microsoft.com/en-us/microsoft-365/word">
+<div class="icon"><img src="https://i.postimg.cc/4N6cWSKg/IMG-3468.png"></div>
+<div class="name">Word</div>
+</a>
+
+<a class="app" href="https://powerpoint.cloud.microsoft">
+<div class="icon"><img src="https://i.postimg.cc/6342njsj/IMG-3469.png"></div>
+<div class="name">PowerPoint</div>
+</a>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-warning">
+you may need to sign into some websites with some sites being blocked
+</div>
+
+<script>
+
+/* CLOCK */
+function updateClock(){
+const d=new Date();
+let h=d.getHours();
+let m=String(d.getMinutes()).padStart(2,'0');
+let s=String(d.getSeconds()).padStart(2,'0');
+let am=h>=12?"PM":"AM";
+h=h%12||12;
+document.getElementById("clock").innerText=`${h}:${m}:${s} ${am}`;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+/* DROPDOWN */
+function toggleMenu(){
+document.getElementById("dropdown").classList.toggle("open");
+}
+
+document.addEventListener("click",function(e){
+const d=document.getElementById("dropdown");
+if(!d.contains(e.target)){
+d.classList.remove("open");
+}
+});
+
+</script>
+
+</body>
+</html>
